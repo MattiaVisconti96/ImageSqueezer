@@ -1,0 +1,24 @@
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+name = "imagesqueezer"
+version = "0.1.0"
+description = "A production-ready CLI tool for image optimization"
+authors = ["Mattia Visconti"]
+readme = "README.md"
+packages = [{include = "imagesqueezer"}]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+typer = {extras = ["all"], version = "^0.9.0"}
+rich = "^13.0.0"
+Pillow = "^10.0.0"
+blurhash-python = "^1.1.0"
+
+[tool.poetry.scripts]
+squezzer = "imagesqueezer.cli:app"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
